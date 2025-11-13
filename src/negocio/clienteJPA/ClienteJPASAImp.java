@@ -5,13 +5,10 @@ import java.util.List;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityManagerFactory;
-import javax.persistence.LockModeType;
 import javax.persistence.NoResultException;
 import javax.persistence.Query;
 
 import integracion.entityManagerFactory.SingEntityManagerFactory;
-import negocio.pedido.ONLineaPedido;
-import negocio.pedido.ONPedido;
 import presentacion.controller.Evento;
 
 public class ClienteJPASAImp implements ClienteJPASA {
