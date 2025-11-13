@@ -1,0 +1,105 @@
+package presentacion.guis.pedidojpa;
+
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.Frame;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+
+import negocio.pedido.TCarritoJPA;
+import negocio.pedido.TPedido;
+import presentacion.controller.Controller;
+import presentacion.controller.Evento;
+import presentacion.guis.IGUI;
+import presentacion.guis.utils.ComponentsBuilder;
+
+public class GUIEscogerPedido extends JFrame implements IGUI{
+
+	private static final String title = "Escoger Pedido";
+	private static final long serialVersionUID = 1L;
+	
+	public GUIEscogerPedido() {
+		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+		setTitle(title);
+	}
+	public void initGUI() {
+		JPanel mainPanel = new JPanel();
+		mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
+		mainPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+		
+		// Titulo
+		mainPanel.add(ComponentsBuilder.createTitleLabel(title.toUpperCase()));
+				
+		// Espacio
+		mainPanel.add(Box.createVerticalStrut(10));
+		
+		JLabel helpLabel = new JLabel("Introduzca el Id del Pedido");
+		helpLabel.setFont(new Font("Arial", Font.BOLD, 16));
+		helpLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+		mainPanel.add(helpLabel);
+				
+		// Espacio
+		mainPanel.add(Box.createVerticalStrut(10));
+		
+		JTextField idPedidoField = new JTextField(10);
+		mainPanel.add(ComponentsBuilder.createTextFieldPanel("Id del Pedido: ", idPedidoField));
+		
+		// Accept Button
+		JButton acceptButton = new JButton("ACEPTAR");
+		
+		ActionListener acceptAction = new ActionListener() {
+
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				try {
+					int idPedido = Integer.parseInt(idPedidoField.getText());
+					TCarritoJPA carrito = new TCarritoJPA(new TPedido(idPedido));
+
+					Controller.getInstance().action(Evento.MODIFICAR_PEDIDO_ESCOGER_PRODUCTOS, carrito);
+					GUIEscogerPedido.this.dispose();					
+				}
+				catch(NumberFormatException ex) {
+					JOptionPane.showMessageDialog(null, "Los IDs tienen que ser nÚmeros enteros", "ERROR Escoger Pedido", JOptionPane.ERROR_MESSAGE);
+				} catch (Exception e1) {
+					JOptionPane.showMessageDialog(new Frame(),e1.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+				}
+			}
+			
+		};
+		
+		acceptButton.addActionListener(acceptAction);
+		mainPanel.add(acceptButton);
+		acceptButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        acceptButton.setPreferredSize(new Dimension(150, 30));
+		
+		add(mainPanel);
+		
+		pack();
+		setLocationRelativeTo(getParent());
+		setVisible(true);
+		setResizable(false);
+	}
+	@Override
+	public void actualizar(int evento, Object datos) {
+		switch (evento) {
+		case Evento.GUI_ESCOGER_PEDIDO:
+			initGUI();
+			break;
+		default:
+			JOptionPane.showMessageDialog(this, "Evento desconocido", "ERROR INESPERADO",
+					JOptionPane.ERROR_MESSAGE);
+			break;
+		}
+	}
+}

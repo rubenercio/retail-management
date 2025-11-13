@@ -1,0 +1,24 @@
+package presentacion.command.producto;
+
+import negocio.factoriaSA.FactoriaSA;
+import negocio.marca.TMarca;
+import negocio.producto.TProducto;
+import presentacion.command.Command;
+import presentacion.controller.Evento;
+import utils.Pair;
+
+public class CommandModificarObtenerProducto implements Command{
+	@Override
+	public Pair<Integer, Object> execute(Object data) {
+		Pair<Integer, Object> pair = new Pair<Integer, Object>(Evento.WRONG_DATA_INPUT, null);
+		int id = (int) data;
+		try {
+			TProducto res = FactoriaSA.getInstancia().creaProductoSA().mostrarProducto(id);
+			pair.setKey(Evento.MODIFICAR_OBTENER_PRODUCTO);
+			pair.setValue(res);
+		} catch (Exception e) {
+			pair.setKey(Integer.parseInt(e.getMessage()));
+		}
+		return pair;
+	}
+}

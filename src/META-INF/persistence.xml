@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="http://xmlns.jcp.org/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/persistence http://xmlns.jcp.org/xml/ns/persistence/persistence_2_1.xsd"
+             version="2.1">
+	<persistence-unit name="PizzeriaJPA" transaction-type="RESOURCE_LOCAL">
+	
+	<class>negocio.clienteJPA.ONCliente</class>
+	<class>negocio.empleadoJPA.ONEmpleado</class>
+	<class>negocio.empleadoJPA.ONEmpleadoTiempoCompleto</class>
+	<class>negocio.empleadoJPA.ONEmpleadoTiempoParcial</class>
+	<class>negocio.ingrediente.ONIngrediente</class>
+	<class>negocio.pedido.ONPedido</class>
+	<class>negocio.pedido.ONLineaPedidoEmbed</class>
+	<class>negocio.pedido.ONLineaPedido</class>
+	<class>negocio.productoJPA.ONProducto</class>
+	<class>negocio.productoJPA.ONBebida</class>
+	<class>negocio.productoJPA.ONPizza</class>
+	<class>negocio.turno.ONTurno</class>
+
+	<properties>
+		  <property name="javax.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver" />	 
+	      <property name="javax.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/tiendajpa"/>
+	      <property name="javax.persistence.jdbc.user" value="root"/>
+	      <property name="javax.persistence.jdbc.password" value=""/>
+	      <property name="javax.persistence.schema-generation.database.action" value="create"/>
+		  <property name="eclipselink.ddl-generation.output-mode" value="both"/>
+	 </properties>
+	</persistence-unit>
+</persistence>
