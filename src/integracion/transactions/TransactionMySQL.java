@@ -8,7 +8,7 @@ import integracion.transactions.manager.TransactionManager;
 
 public class TransactionMySQL implements Transaction{
 	private Connection connection;
-	public static final String url = "jdbc:mysql://localhost:3306/tienda-ms";
+	public static final String url = "jdbc:mysql://localhost:3306/tienda-dao";
 	public static final String user = "root";
 	public static final String password = "";
 
