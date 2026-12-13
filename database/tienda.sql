@@ -18,15 +18,15 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Base de datos: `tiendajpa`
+-- Base de datos: `tienda-jpa`
 --
-CREATE DATABASE IF NOT EXISTS `tiendajpa` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+CREATE DATABASE IF NOT EXISTS `tienda-jpa` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 
 --
--- Base de datos: `tienda-ms`
+-- Base de datos: `tienda-dao`
 --
-CREATE DATABASE IF NOT EXISTS `tienda-ms` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-USE `tienda-ms`;
+CREATE DATABASE IF NOT EXISTS `tienda-dao` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE `tienda-dao`;
 
 -- --------------------------------------------------------
 
