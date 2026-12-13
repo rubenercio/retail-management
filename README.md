@@ -23,19 +23,6 @@ A Java desktop application for managing retail operations, built with Swing and 
 | MySQL | Relational database |
 | JUnit 4.13.2 | Automated testing |
 
-## Architecture
-
-The application separates presentation, business logic and persistence into distinct layers:
-
-```mermaid
-flowchart TD
-    UI[Presentation - Swing and controllers] --> BL[Business - application services]
-    BL --> DAO[Integration - JDBC DAOs]
-    BL --> JPA[JPA entities and persistence]
-    DAO --> DB1[(tienda-ms)]
-    JPA --> DB2[(tiendajpa)]
-```
-
 The JDBC implementation uses DAOs and explicit transaction management. The JPA implementation uses mapped entities and an `EntityManagerFactory` to manage persistence.
 
 ## Project structure
